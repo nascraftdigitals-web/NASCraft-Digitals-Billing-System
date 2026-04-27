@@ -1,0 +1,260 @@
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --card-bg: #161616;
+  --magenta: #ff0090;
+  --magenta-dim: #cc0073;
+  --green: #00c896;
+  --green-dim: #009e77;
+  --text: #f0f0f0;
+  --muted: #888888;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --gloss: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(ellipse at top left, #1a0020 0%, #0a0a0a 60%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header .brand-mark {
+  background: linear-gradient(90deg, var(--magenta), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header p.text-muted {
+  color: var(--muted) !important;
+}
+
+.brand-mark {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--gloss), var(--card-bg) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow);
+  border-radius: 16px !important;
+  backdrop-filter: blur(12px);
+}
+
+.card-title {
+  color: var(--text) !important;
+}
+
+/* ── Form controls ── */
+.form-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-control,
+.form-select {
+  background: #1e1e1e !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--magenta) !important;
+  box-shadow: 0 0 0 3px rgba(255, 0, 144, 0.18) !important;
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: #444;
+}
+
+.form-control.bg-light {
+  background: #252525 !important;
+  color: var(--green) !important;
+  font-weight: 600;
+}
+
+/* ── Buttons ── */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+}
+
+.btn-dark {
+  background: linear-gradient(135deg, var(--magenta), var(--magenta-dim)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(255, 0, 144, 0.35);
+}
+
+.btn-dark:hover {
+  background: linear-gradient(135deg, #ff33aa, var(--magenta)) !important;
+  box-shadow: 0 6px 20px rgba(255, 0, 144, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-outline-dark {
+  background: transparent !important;
+  border: 1.5px solid var(--green) !important;
+  color: var(--green) !important;
+}
+
+.btn-outline-dark:hover {
+  background: var(--green) !important;
+  color: #000 !important;
+  box-shadow: 0 4px 16px rgba(0, 200, 150, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+  background: transparent !important;
+  border: 1.5px solid var(--border) !important;
+  color: var(--muted) !important;
+}
+
+.btn-outline-secondary:hover {
+  border-color: var(--muted) !important;
+  color: var(--text) !important;
+}
+
+.btn-link.text-danger {
+  color: var(--magenta) !important;
+}
+
+/* ── Badge ── */
+.badge.text-bg-dark {
+  background: linear-gradient(135deg, var(--green), var(--green-dim)) !important;
+  color: #000 !important;
+  font-weight: 700;
+}
+
+/* ── Service item cards ── */
+.service-list .border.rounded {
+  background: #1a1a1a !important;
+  border-color: var(--border) !important;
+  border-radius: 12px !important;
+}
+
+.service-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.service-list::-webkit-scrollbar {
+  width: 4px;
+}
+.service-list::-webkit-scrollbar-track { background: transparent; }
+.service-list::-webkit-scrollbar-thumb {
+  background: var(--magenta);
+  border-radius: 4px;
+}
+
+/* ── Divider ── */
+hr {
+  border-color: var(--border) !important;
+}
+
+/* ── Alert ── */
+.alert-info {
+  background: rgba(0, 200, 150, 0.12) !important;
+  border: 1px solid var(--green) !important;
+  color: var(--green) !important;
+  border-radius: 10px;
+}
+
+/* ── Invoice surface (preview) ── */
+.invoice-surface {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  color: #111;
+}
+
+.invoice-surface .text-muted {
+  color: #666 !important;
+}
+
+.invoice-surface .brand-mark {
+  background: linear-gradient(90deg, #cc0073, #009e77);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.invoice-surface .table thead {
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.invoice-surface .table > :not(caption) > * > * {
+  padding: 0.9rem 0.75rem;
+  color: #111;
+}
+
+.invoice-surface .border.rounded {
+  border-color: #e5e7eb !important;
+  background: #fafafa !important;
+}
+
+.invoice-surface .border-top {
+  border-color: #e5e7eb !important;
+}
+
+.invoice-surface .text-danger {
+  color: #cc0073 !important;
+}
+
+/* ── Footer note ── */
+.small.text-muted.text-center {
+  color: #ffffff !important;
+}
+
+/* ── Misc text overrides ── */
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.text-muted.small {
+  color: var(--muted) !important;
+}
+
+@media (max-width: 991px) {
+  .service-list {
+    max-height: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .card,
+  .btn,
+  header,
+  .alert {
+    display: none !important;
+  }
+  .invoice-surface {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
